@@ -81,3 +81,31 @@ php artisan storage:link
 Depois de rodar o docker, pode acessar http://localhost/
 
 Ao acessar verá uma visualização padrão do Laravel, sinal de que a aplicação está de pé. 
+
+Endpoints Principais
+
+POST,/login,Login → retorna token
+POST,/logout,Revoga token atual,
+GET,/api/tasks,Lista paginada de tarefas,
+GET,/api/tasks/{id},Detalhes de uma tarefa,
+POST,/api/tasks,Cria nova tarefa,
+PATCH,/api/tasks/{id},Atualiza tarefa,
+DELETE,/api/tasks/{id},Exclui tarefa,
+
+# Headers obrigatórios (rotas protegidas):
+Authorization: Bearer {token}
+Accept: application/json
+Content-Type: application/json
+
+# Teste de autenticação: 
+
+curl -X POST http://localhost/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@taskmanager.com","password":"123456"}'
+
+Retorno:
+
+{
+  "token": "1|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
+
